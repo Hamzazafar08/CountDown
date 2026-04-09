@@ -1,0 +1,207 @@
+/* ----- GLOBAL RESET & BASE ----- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', monospace;
+}
+
+body {
+  background: linear-gradient(145deg, #1a2f3c 0%, #0f232e 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+}
+
+/* ----- MAIN CARD (timer container) ----- */
+.timer-card {
+  background: rgba(15, 35, 45, 0.85);
+  backdrop-filter: blur(12px);
+  border-radius: 70px;
+  padding: 2.8rem 2.2rem;
+  box-shadow: 0 35px 55px -12px #030e12, 0 0 0 2px #367a93;
+  width: min(550px, 100%);
+  text-align: center;
+  border: 1px solid #519dbb;
+  transition: all 0.2s;
+}
+
+h1 {
+  font-size: 2.6rem;
+  font-weight: 500;
+  color: #eef6fc;
+  letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-bottom: 1.8rem;
+}
+
+h1 span {
+  background: #2e6b85;
+  font-size: 1.1rem;
+  padding: 0.3rem 1.2rem;
+  border-radius: 60px;
+  font-weight: 400;
+}
+
+/* ----- TIMER DISPLAY (DIV element) ----- */
+.timer-screen {
+  background: #09242f;
+  border-radius: 70px;
+  padding: 1rem 1.2rem;
+  margin: 1rem 0 1.5rem 0;
+  box-shadow: inset 0 8px 16px #031016, 0 10px 20px rgba(0,0,0,0.4);
+  border: 1px solid #3886a4;
+}
+
+#timerDisplay {
+  font-family: 'Fira Mono', 'Courier New', monospace;
+  font-size: 5.5rem;
+  font-weight: 800;
+  letter-spacing: 8px;
+  color: #fdebc8;
+  text-shadow: 0 0 8px #f9b85b;
+  text-align: center;
+  line-height: 1.2;
+  word-break: break-word;
+  background: transparent;
+  transition: 0.1s;
+}
+
+/* ----- Completion message styling ----- */
+.completion-area {
+  min-height: 3.8rem;
+  margin: 0.2rem 0 1rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #a8e6cf;
+  text-shadow: 0 1px 2px #04222e;
+  letter-spacing: 1px;
+}
+
+/* ----- Duration setter (flexible input) ----- */
+.duration-setter {
+  background: #1c4457;
+  border-radius: 90px;
+  padding: 1.2rem 1rem;
+  margin: 1rem 0 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.duration-setter label {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #e2f0f7;
+  background: #0c3545;
+  padding: 0.4rem 1rem;
+  border-radius: 40px;
+}
+
+#minutesInput {
+  background: #f9f3e2;
+  border: none;
+  width: 110px;
+  padding: 0.8rem 0.5rem;
+  font-size: 1.8rem;
+  text-align: center;
+  font-weight: 700;
+  border-radius: 60px;
+  color: #1d4b5e;
+  outline: none;
+  font-family: monospace;
+  box-shadow: inset 0 2px 5px #b0cbd9;
+}
+
+#minutesInput:focus {
+  background: #fff6e5;
+  box-shadow: 0 0 0 3px #68b9db;
+}
+
+/* ----- Button group (START + RESET) ----- */
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.4rem;
+  margin: 1.8rem 0 1rem;
+}
+
+button {
+  background: #2b6c85;
+  border: none;
+  padding: 1rem 2rem;
+  font-size: 1.6rem;
+  font-weight: 600;
+  border-radius: 70px;
+  color: white;
+  box-shadow: 0 10px 0 #0e3b4b;
+  cursor: pointer;
+  transition: 0.06s linear;
+  min-width: 160px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  letter-spacing: 1px;
+}
+
+button:active {
+  transform: translateY(6px);
+  box-shadow: 0 4px 0 #0e3b4b;
+}
+
+button:disabled {
+  opacity: 0.6;
+  transform: translateY(0);
+  cursor: not-allowed;
+  filter: grayscale(0.1);
+}
+
+#resetBtn {
+  background: #6f4f6b;
+  box-shadow: 0 10px 0 #3d2b3a;
+}
+
+/* ----- Footer hint ----- */
+.info-footer {
+  text-align: center;
+  color: #96bfd4;
+  font-size: 0.9rem;
+  border-top: 1px dashed #36768f;
+  padding-top: 1.4rem;
+  margin-top: 1.8rem;
+}
+
+/* Responsive design */
+@media (max-width: 550px) {
+  .timer-card {
+    padding: 1.8rem 1.2rem;
+  }
+  #timerDisplay {
+    font-size: 3.8rem;
+    letter-spacing: 4px;
+  }
+  button {
+    font-size: 1.3rem;
+    padding: 0.8rem 1rem;
+    min-width: 130px;
+  }
+  .duration-setter label {
+    font-size: 1rem;
+  }
+  #minutesInput {
+    font-size: 1.4rem;
+    width: 85px;
+  }
+  .completion-area {
+    font-size: 1.2rem;
+  }
+}

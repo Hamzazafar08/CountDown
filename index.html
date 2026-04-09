@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Countdown Timer | Minutes & Seconds</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="timer-card">
+    <h1>⏱️ COUNTDOWN <span>timer</span></h1>
+
+    <!-- Timer Display (DIV element) -->
+    <div class="timer-screen">
+      <div id="timerDisplay">05:00</div>
+    </div>
+
+    <!-- Completion Message Area -->
+    <div id="completionMessage" class="completion-area"></div>
+
+    <!-- Duration Setter (flexible testing) -->
+    <div class="duration-setter">
+      <label for="minutesInput">📆 set minutes:</label>
+      <input type="number" id="minutesInput" min="0" max="999" value="5" step="1">
+    </div>
+
+    <!-- Start & Reset Buttons -->
+    <div class="button-group">
+      <button id="startBtn">▶ START</button>
+      <button id="resetBtn">⟳ RESET</button>
+    </div>
+
+    <div class="info-footer">
+      <span>⚡ counts down from selected minutes · mm:ss format</span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
